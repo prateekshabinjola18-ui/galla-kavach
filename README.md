@@ -37,12 +37,28 @@ Plain code decides every amount from the lender's policy. A language model may o
 | 6. Relief engine | Not started |
 | 7. Command-line demo | Not started |
 | 8. API | Not started |
-| 9. Soundbox simulator | Not started |
-| 10. Lender console | Not started |
+| 9. Soundbox simulator | Browser demo; not connected to the backend |
+| 10. Lender console | Browser demo; not connected to the backend |
 | 11. Evaluation | Not started |
 | 12. Final docs and end-to-end test | Not started |
 
-Today the app shows one page that reports whether the server and database are running.
+## Try the browser demo
+
+The two screens were built early, before the backend. For now their rules run in the browser on exported
+synthetic data, and a page refresh clears everything. Only Node is needed:
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+1. Open http://localhost:5173 and press **Trigger flood**.
+2. Press **Listen**, then **Agree**, and enter the demo PIN `2580`.
+3. Open **Lender console** and press **Approve relief**.
+4. Step through the days to see the deduction drop and climb back.
+5. Press **One shop alone** to see the smaller, capped offer.
+
+Voice uses the browser's own speech, so Hindi needs a Hindi voice on the device. Map tiles need internet.
 
 ## Run with Docker
 

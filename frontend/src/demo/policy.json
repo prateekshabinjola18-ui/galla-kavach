@@ -1,0 +1,19 @@
+{
+  "lender": "Demo Lender",
+  "dropThreshold": 0.5,
+  "peerShareThreshold": 0.5,
+  "minimumPeers": 4,
+  "heavyRainMm": 10,
+  "annualInterestPercent": 18,
+  "deductionShareOfSales": 0.08,
+  "remainingDeductions": 90,
+  "rampDays": 3,
+  "options": {
+    "area_event": [
+      { "kind": "step_down", "days": 7, "deductionShare": 0.25 },
+      { "kind": "pause", "days": 3, "deductionShare": 0 },
+      { "kind": "top_up", "salesDays": 2, "maxAmount": 20000 }
+    ],
+    "single_shop": [{ "kind": "step_down", "days": 3, "deductionShare": 0.6 }]
+  }
+}

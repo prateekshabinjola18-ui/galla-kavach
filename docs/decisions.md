@@ -17,3 +17,5 @@ Short notes on what was chosen and why.
    shop builds a normal history first. Area shocks never overlap, which keeps the labels unambiguous.
 10. **Festival dates** follow the [Karnataka 2026 holiday list](https://www.karnataka.com/govt/karnataka-government-holidays-2026/).
     Published lists disagree by a day for Bakrid, Ganesh Chaturthi and Vijayadashami.
+11. **Frontend before backend.** The screens run on exported synthetic data with a small rule engine in
+    `frontend/src/demo`. The backend will replace those rules; the browser must not be trusted with them.
