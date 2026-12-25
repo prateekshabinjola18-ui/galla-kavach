@@ -21,3 +21,10 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Tool caches and generated output
+.ruff_cache/
+*.egg-info/
+coverage/
+/data/
+*.tsbuildinfo
