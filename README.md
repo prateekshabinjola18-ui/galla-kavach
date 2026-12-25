@@ -30,7 +30,7 @@ Plain code decides every amount from the lender's policy. A language model may o
 | Phase | Status |
 | --- | --- |
 | 1. Scaffold, Docker Compose, CI | Done |
-| 2. Synthetic data generator | Not started |
+| 2. Synthetic data generator | Done |
 | 3. Database | Not started |
 | 4. Detection | Not started |
 | 5. Verification | Not started |
@@ -75,6 +75,16 @@ npm --prefix frontend run dev
 ```
 
 Open http://localhost:5173.
+
+## Generate the synthetic data
+
+```sh
+galla generate --seed 42
+```
+
+This writes 200 shops and six months of hourly sales to `data/seed-42/observed`. The ground-truth labels go
+to `data/seed-42/truth`, which only the evaluation may read. Rainfall comes from
+[Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 
 ## Checks
 

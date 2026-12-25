@@ -13,3 +13,7 @@ Short notes on what was chosen and why.
 6. **Median baseline, not a machine-learning forecast.** It is easy to explain and one bad day barely moves it.
 7. **No penalty, but interest continues.** Offers show the extra interest in rupees instead of hiding it.
 8. **Consent, then lender approval, then loan change.** Neither side can change the loan alone.
+9. **Data period: 1 May to 31 October 2026.** It covers the monsoon. The first 42 days have no shocks, so every
+   shop builds a normal history first. Area shocks never overlap, which keeps the labels unambiguous.
+10. **Festival dates** follow the [Karnataka 2026 holiday list](https://www.karnataka.com/govt/karnataka-government-holidays-2026/).
+    Published lists disagree by a day for Bakrid, Ganesh Chaturthi and Vijayadashami.
