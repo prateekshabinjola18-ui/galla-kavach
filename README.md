@@ -2,35 +2,89 @@
 
 **Relief before default.**
 
-An AI layer for the Paytm Soundbox that spots a merchant's cash-flow shock, verifies it across the neighbourhood, and turns "I can't pay my EMI" into a 3-minute voice journey.
+A prototype that spots when a shock such as a flood, road dig or bandh crashes a small merchant's sales,
+checks it against similar shops nearby, and offers loan relief by voice before a payment is missed.
 
-Built by Team WOW for the Paytm Build for India AI Hackathon, Bengaluru Edition (Track 2: AI-Powered Financial Journeys).
+> **Synthetic data.** All merchant, loan and payment data in this project is made up. This is an
+> independent hackathon prototype by Team WOW. It is not affiliated with or endorsed by Paytm or any lender.
 
-> **Status:** just started. The sections below describe the planned design; nothing is implemented yet.
+## The problem
 
-## Problem
+Some merchants repay loans through daily deductions from their collections. When sales crash, the deduction
+eats the money they need for stock, and help usually starts only after they default.
 
-When a flood, metro dig or bandh cuts sales overnight, the daily EMI deduction eats the money a merchant needs for stock. There is no simple way to ask the lender for relief, so help starts only after a default.
+## How it is designed to work
 
-## How it will work
+1. **Detect** sales far below this shop's normal level.
+2. **Verify** against same-category shops in the same PIN code, plus rainfall.
+3. **Offer** relief by voice on a simulated soundbox.
+4. **Consent** by button and PIN.
+5. **Approve:** the lender gets an evidence pack and decides.
+6. **Recover:** deductions step back up as sales return.
 
-1. **Detect:** forecast each merchant's normal collections and flag unusual drops.
-2. **Verify:** compare with same-category shops in the same PIN code. A confirmed area event unlocks full relief; one shop dropping alone gets a capped option.
-3. **Decide:** an AI agent picks a step-down, pause or top-up within hard lender-policy guardrails.
-4. **Offer:** the Soundbox explains the offer in the merchant's language. Money moves only on button press + PIN.
+An area-wide event unlocks full relief options. A single-shop drop gets a smaller, capped offer.
+Plain code decides every amount from the lender's policy. A language model may only word the explanation.
 
-## Planned structure
+## Progress
 
-| Folder | Purpose | Planned tech |
-| --- | --- | --- |
-| `data/` | Synthetic collections (200 shops, 4 PIN codes), rainfall, lender policy rules | Python, pandas, PostgreSQL, Open-Meteo |
-| `detection/` | Baseline forecast, anomaly score, PIN-code peer check | Prophet, LightGBM, scikit-learn |
-| `agent/` | Relief decision, guardrails, voice script | Sarvam Indic LLM |
-| `api/` | Backend connecting the pieces | FastAPI |
-| `frontend/` | Soundbox simulator and lender console with PIN-code heatmap | React, Leaflet, Sarvam / Bhashini TTS |
+| Phase | Status |
+| --- | --- |
+| 1. Scaffold, Docker Compose, CI | Done |
+| 2. Synthetic data generator | Not started |
+| 3. Database | Not started |
+| 4. Detection | Not started |
+| 5. Verification | Not started |
+| 6. Relief engine | Not started |
+| 7. Command-line demo | Not started |
+| 8. API | Not started |
+| 9. Soundbox simulator | Not started |
+| 10. Lender console | Not started |
+| 11. Evaluation | Not started |
+| 12. Final docs and end-to-end test | Not started |
 
-## Trust
+Today the app shows one page that reports whether the server and database are running.
 
-- Consent logs, designed with the DPDP Act in mind
-- Partners see PIN-level data only
-- The prototype uses synthetic merchant data
+## Run with Docker
+
+```sh
+cp .env.example .env    # then change the passwords
+docker compose up --build
+```
+
+Open http://localhost:8080.
+
+## Run without Docker (Windows PowerShell)
+
+Needs Python 3.13, Node 22.12 or newer, and PostgreSQL 17.
+
+```powershell
+copy .env.example .env    # then change the passwords
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e "backend[dev]"
+python scripts/setup_local_db.py
+npm --prefix frontend ci
+git config core.hooksPath .githooks
+```
+
+Start each part in its own terminal:
+
+```powershell
+uvicorn app.main:app --reload --app-dir backend
+npm --prefix frontend run dev
+```
+
+Open http://localhost:5173.
+
+## Checks
+
+```sh
+ruff check backend scripts
+ruff format --check backend scripts
+pytest backend
+npm --prefix frontend run lint
+npm --prefix frontend test
+npm --prefix frontend run build
+```
+
+Design choices are explained in [docs/decisions.md](docs/decisions.md).
