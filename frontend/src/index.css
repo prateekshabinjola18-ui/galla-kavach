@@ -1,0 +1,18 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1c2430;
+  background: #f7f8fa;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  color: #566070;
+}
